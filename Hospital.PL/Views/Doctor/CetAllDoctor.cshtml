@@ -1,0 +1,22 @@
+﻿@using Hospital.BLL.ModelVM.Doctor
+@model List<GetAllVM>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Specialization</th>
+            <th scope="col">LicenseNumber </th>
+            <th scope="col">Price</th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+       <tr>
+      <th scope="row">1</th>
+      <td>@item.Specialization</td>
+      <td>@item.LicenseNumber</td>
+      <td>@item.Price</td>
+    </tr>
+   
+    }
+</table>

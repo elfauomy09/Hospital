@@ -1,0 +1,55 @@
+﻿@using Hospital.BLL.ModelVM.Prescription
+@model CreatePrescriptionVM
+
+@{
+    ViewData["Title"] = "Create Prescription";
+}
+
+<h2>Create Prescription</h2>
+
+@if (ViewBag.MessageError != null)
+{
+    <div class="alert alert-danger">@ViewBag.MessageError</div>
+}
+
+<form asp-action="SaveCreate" asp-controller="Prescription" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group mb-3">
+        <label asp-for="IssuedDate" class="form-label"></label>
+        <input asp-for="IssuedDate" type="datetime-local" class="form-control" />
+        <span asp-validation-for="IssuedDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Status" class="form-label"></label>
+        <input asp-for="Status" class="form-control" placeholder="Enter Status" />
+        <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Instructions" class="form-label"></label>
+        <input asp-for="Instructions" class="form-control" placeholder="Enter Instructions" />
+        <span asp-validation-for="Instructions" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="MedicalRecordId" class="form-label"></label>
+        <input asp-for="MedicalRecordId" class="form-control" placeholder="Enter Medical Record ID" />
+        <span asp-validation-for="MedicalRecordId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="PatientId" class="form-label"></label>
+        <input asp-for="PatientId" class="form-control" placeholder="Enter Patient ID" />
+        <span asp-validation-for="PatientId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="GetAll" class="btn btn-secondary">Back to List</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,62 @@
+﻿@using Hospital.BLL.ModelVM.Prescription
+@model List<GetAllPrescriptionVM>
+
+@{
+    ViewData["Title"] = "Prescriptions";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Prescriptions</h2>
+    <a asp-action="Create" class="btn btn-primary">Add Prescription</a>
+</div>
+
+@if (ViewBag.MessageError != null)
+{
+    <div class="alert alert-danger">@ViewBag.MessageError</div>
+}
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Issued Date</th>
+            <th>Status</th>
+            <th>Instructions</th>
+            <th>Medical Record ID</th>
+            <th>Patient ID</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            var index = 1;
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@index</td>
+                    <td>@item.IssuedDate.ToString("yyyy-MM-dd")</td>
+                    <td>@item.Status</td>
+                    <td>@item.Instructions</td>
+                    <td>@item.MedicalRecordId</td>
+                    <td>@item.PatientId</td>
+                    <td>
+                        <a asp-controller="PrescriptionItems" asp-action="Index" asp-route-prescriptionId="@item.PrescriptionId" class="btn btn-sm btn-info">Items</a>
+                        <a asp-action="Edit" asp-route-id="@item.PrescriptionId" class="btn btn-sm btn-warning">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@item.PrescriptionId" method="post" class="d-inline" onsubmit="return confirm('Delete this prescription?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                index++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center">No prescriptions found.</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | Hospital</title>
+    <link rel="stylesheet" href="~/css/style.css" />
+    <script src="~/js/main.js" defer></script>
+</head>
+<body data-page="@ViewData["Page"]">
+    @{
+        var userName = ViewData["UserName"]?.ToString() ?? User.Identity?.Name ?? "Admin";
+        var userRole = ViewData["UserRole"]?.ToString() ?? "Admin";
+        var userInitials = ViewData["UserInitials"]?.ToString();
+        if (string.IsNullOrWhiteSpace(userInitials))
+        {
+            var parts = userName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            userInitials = string.Concat(parts.Take(2).Select(p => char.ToUpperInvariant(p[0])));
+            if (string.IsNullOrEmpty(userInitials)) userInitials = "A";
+        }
+    }
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <span>Hospital</span> <small>HMS</small>
+            </div>
+            <nav>
+                <a href="/Dashboard/Index">Dashboard</a>
+                <a href="/Patient/GetAll">Patients</a>
+                <a href="/Doctor/GetAll">Doctors</a>
+                <a href="/Nurse/GetAll">Nurses</a>
+                <a href="/Appointment/GetAll">Appointments</a>
+                <a href="/MedicalRecord/GetAll">Medical Records</a>
+                <a href="/Prescription/GetAll">Prescriptions</a>
+            </nav>
+            <a href="/Account/Logout" class="logout">Logout</a>
+        </aside>
+
+        <div class="shell">
+            <header class="topbar" style="display: flex; align-items: center; gap: 16px; flex-wrap: nowrap;">
+                <button type="button" class="menu-btn" aria-label="Menu">☰</button>
+                <div class="search" style="flex: 1; max-width: 340px; min-width: 140px;">
+                    <input type="search" placeholder="Search anything..." aria-label="Search anything" />
+                </div>
+                <div class="user" style="margin-left: auto; display: flex; align-items: center; gap: 10px; flex-shrink: 0; white-space: nowrap;">
+                    <span class="avatar">@userInitials</span>
+                    <div style="display: flex; flex-direction: column;">
+                        <strong>@userName</strong>
+                        <small>@userRole</small>
+                    </div>
+                </div>
+            </header>
+
+            <main>
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

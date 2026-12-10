@@ -1,0 +1,78 @@
+@using Hospital.BLL.ModelVM.Prescription
+@using Hospital.BLL.ModelVM.PrescriptionItem
+@model GetAllPrescriptionVM
+
+@{
+    ViewData["Title"] = "Prescription Items";
+    var items = ViewBag.Items as List<GetAllPrescriptionItemVM> ?? new List<GetAllPrescriptionItemVM>();
+    int prescriptionId = Model.PrescriptionId;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Prescription #@Model.PrescriptionId - Items</h2>
+    <div>
+        <a asp-action="Create" asp-route-prescriptionId="@prescriptionId" class="btn btn-primary">Add Item</a>
+        <a asp-controller="Prescription" asp-action="GetAll" class="btn btn-secondary">Back to Prescriptions</a>
+    </div>
+</div>
+
+@if (ViewBag.MessageError != null)
+{
+    <div class="alert alert-danger">@ViewBag.MessageError</div>
+}
+
+<div class="mb-3">
+    <p class="mb-1"><strong>Issued Date:</strong> @Model.IssuedDate.ToString("yyyy-MM-dd HH:mm")</p>
+    <p class="mb-1"><strong>Instructions:</strong> @(string.IsNullOrWhiteSpace(Model.Instructions) ? "-" : Model.Instructions)</p>
+
+    <form asp-action="UpdateStatus" method="post" class="d-flex align-items-center gap-2 mt-2">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="prescriptionId" value="@prescriptionId" />
+        <label for="status" class="mb-0"><strong>Status:</strong></label>
+        <input id="status" name="status" value="@Model.Status" maxlength="50" class="form-control" style="max-width: 220px;" />
+        <button type="submit" class="btn btn-sm btn-success">Update Status</button>
+    </form>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Medication</th>
+            <th>Frequency</th>
+            <th>Quantity</th>
+            <th>Duration</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (items.Any())
+        {
+            var index = 1;
+            foreach (var item in items)
+            {
+                <tr>
+                    <td>@index</td>
+                    <td>@(item.MedicationName ?? "-")</td>
+                    <td>@item.Frequency</td>
+                    <td>@item.Quantity</td>
+                    <td>@(string.IsNullOrWhiteSpace(item.Duration) ? "-" : item.Duration)</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.PrescriptionItemId" class="btn btn-sm btn-warning">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@item.PrescriptionItemId" asp-route-prescriptionId="@prescriptionId" method="post" class="d-inline" onsubmit="return confirm('Delete this item?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                index++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center">No items in this prescription.</td>
+            </tr>
+        }
+    </tbody>
+</table>

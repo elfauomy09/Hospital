@@ -1,0 +1,77 @@
+﻿
+@using Hospital.BLL.ModelVM.MedicalRecords
+@model List<GetAllMedicalRecordVM>
+
+@{
+    ViewData["Title"] = "Medical Records";
+    ViewData["Page"] = "medicalrecords";
+}
+
+<div class="page-head">
+    <div>
+        <h1>Medical Records</h1>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">+ Add Medical Record</a>
+</div>
+
+<section class="card">
+    <div class="toolbar">
+        <input type="search" placeholder="Search By" aria-label="Search medical records" data-table="medicalRecordsTable" />
+    </div>
+
+    <div class="table-wrap">
+        <table id="medicalRecordsTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Medical Record ID</th>
+                    <th>Appointment ID</th>
+                    <th>Diagnosis</th>
+                    <th>Doctor ID</th>
+                    <th>Created At</th>
+                    <th>Created On</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    var index = 1;
+
+                    foreach (var r in Model)
+                    {
+                        <tr>
+                            <td>@index</td>
+                            <td>@r.MedicalRecordId</td>
+                            <td>@r.AppointmentId</td>
+                            <td>@r.Diagnosis</td>
+                            <td>@r.DoctorId</td>
+                            <td>@r.CreatedAt.ToString("yyyy-MM-dd")</td>
+                            <td>@r.CreatedOn.ToString("yyyy-MM-dd")</td>
+                            <td class="row-actions">
+                                <a asp-action="Edit" asp-route-id="@r.MedicalRecordId">Edit</a>
+
+                                <form asp-action="Delete"
+                                      asp-route-recordID="@r.MedicalRecordId"
+                                      method="post" style="display:inline;">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="danger"
+                                            onclick="return confirm('Delete this medical record?');">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        index++;
+                    }
+                }
+            </tbody>
+        </table>
+
+        <p class="empty" @(Model != null && Model.Any() ? "hidden" : "")>
+            No medical records found.
+        </p>
+    </div>
+</section>

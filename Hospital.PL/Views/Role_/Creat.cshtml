@@ -1,0 +1,13 @@
+﻿@using Hospital.BLL.ModelVM.AcountVM.Role
+@model RoleVM
+<form asp-action="Login" asp-controller="AcountController">
+    <div class="form-Name">
+        <label for="exampleInputName1">Name</label>
+        <input asp-for="Name" type="text" class="form-control" id="UserName" >
+        <span class="text-danger" asp-validation-for="Name"> </span>
+    </div>
+       <center>
+        <button class="btn btn-success" type="submit"> Register </button>
+    </center>
+     
+    </form>

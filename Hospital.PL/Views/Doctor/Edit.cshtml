@@ -1,0 +1,25 @@
+﻿@using Hospital.BLL.ModelVM.Doctor
+@model EditDoctorVM
+<form asp-action="SaveEdit" asp-controller="DoctorController">
+    <div class="form-group">
+        <label for="exampleInputDoctorId1">ID:</label>
+        <input asp-for="DoctorId" type="number" class="form-control" id="exampleInputDoctorId1" placeholder="Enter DoctorId">
+        <span> class="text-danger" asp-validation-for="DoctorId" </span>
+    </div>
+    <div class="form-group">
+        <label for="exampleInputAge1">Specialization:</label>
+        <input asp-for="Specialization" type="text" class="form-control" id="exampleInputSpecialization1" placeholder="Specialization">
+        <span> class="text-danger" asp-validation-for="Specialization" </span>
+    </div>
+    <div class="form-group">
+        <label for="exampleInputAge1">LicenseNumber:</label>
+        <input asp-for="LicenseNumber" type="number" class="form-control" id="exampleInputLicenseNumber1" placeholder="LicenseNumber">
+        <span> class="text-danger" asp-validation-for="LicenseNumber" </span>
+    </div>
+    <div class="form-group">
+        <label for="exampleInputAge1">Price:</label>
+        <input asp-for="Price" type="number" class="form-control" id="exampleInputPrice1" placeholder="Price">
+        <span> class="text-danger" asp-validation-for="Price" </span>
+    </div>
+  
+</form>

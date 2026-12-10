@@ -1,0 +1,77 @@
+﻿@using Hospital.BLL.ModelVM.Patients
+@using Hospital.DAL.Enum
+@model List<GetAllPatientVM>
+
+@{
+    ViewData["Title"] = "Patients";
+    ViewData["Page"] = "patients";
+}
+
+<div class="page-head">
+    <div>
+        <h1>Patients</h1>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">+ Add Patient</a>
+</div>
+
+<section class="card">
+    <div class="toolbar">
+        <input type="search" placeholder="Search By " aria-label="Search patients" data-table="patientsTable" />
+        <select aria-label="Gender" data-table="patientsTable" data-col="3">
+            <option value=""> Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+        <select aria-label="Blood Type" data-table="patientsTable" data-col="5">
+            <option value="">Blood Type</option>
+            @foreach (var blood in Enum.GetValues(typeof(BloodType)))
+            {
+                <option value="@blood">@blood</option>
+            }
+        </select>
+    </div>
+
+    <div class="table-wrap">
+        <table id="patientsTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>User Name</th>
+                    <th>Email</th>
+                    <th>Gender</th>
+                    <th>Birth Date</th>
+                    <th>Blood Type</th>
+                    <th>Allergies</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    var index = 1;
+                    foreach (var p in Model)
+                    {
+                        <tr>
+                            <td>@index</td>
+                            <td>@p.UserName</td>
+                            <td>@p.Email</td>
+                            <td>@p.Gender</td>
+                            <td>@p.BirthDate.ToString("yyyy-MM-dd")</td>
+                            <td>@p.BloodType</td>
+                            <td>@(string.IsNullOrWhiteSpace(p.Allergies) ? "-" : p.Allergies)</td>
+                            <td class="row-actions">
+                                <a asp-action="Edit" asp-route-id="@p.Id">Edit</a>
+                                <form asp-action="Delete" asp-route-patientID="@p.Id" method="post" style="display:inline;">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="danger" onclick="return confirm('Delete this record?');">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        index++;
+                    }
+                }
+            </tbody>
+        </table>
+        <p class="empty" @(Model != null && Model.Any() ? "hidden" : "")>No patients found.</p>
+    </div>
+</section>

@@ -1,0 +1,43 @@
+﻿@using Hospital.BLL.ModelVM.Nurse
+@model CreateNurseVM
+
+@{
+    ViewData["Title"] = "Create Nurse";
+}
+
+<h2>Create Nurse</h2>
+
+@if (ViewBag.MessageError != null)
+{
+    <div class="alert alert-danger">@ViewBag.MessageError</div>
+}
+
+<form asp-action="SaveCreate" asp-controller="Nurse" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Shift" class="form-label"></label>
+        <input asp-for="Shift" class="form-control" placeholder="Enter Shift" />
+        <span asp-validation-for="Shift" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Department" class="form-label"></label>
+        <input asp-for="Department" class="form-control" placeholder="Enter Department" />
+        <span asp-validation-for="Department" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="LicenseNumber" class="form-label"></label>
+        <input asp-for="LicenseNumber" class="form-control" placeholder="Enter License Number" />
+        <span asp-validation-for="LicenseNumber" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="GetAll" class="btn btn-secondary">Back to List</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

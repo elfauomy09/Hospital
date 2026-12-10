@@ -1,0 +1,24 @@
+﻿@using Hospital.BLL.ModelVM.Doctorschedule
+@model List<GetallScheduleVm>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th scope="col">DayOfWeek</th>
+            <th scope="col">StartTime</th>
+            <th scope="col">EndTime </th>
+            <th scope="col">IsAvailable</th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+       <tr>
+      <th scope="row">1</th>
+            <td>@item.DayOfWeek</td>
+            <td>@item.StartTime</td>
+            <td>@item.EndTime</td>
+            <td>@item.IsAvailable</td>
+    </tr>
+   
+    }
+</table>

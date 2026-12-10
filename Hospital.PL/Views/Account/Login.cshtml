@@ -1,0 +1,59 @@
+﻿@using Hospital.BLL.ModelVM.LoginVM
+
+@{
+    Layout = null;
+}
+@model Hospital.BLL.ModelVM.LoginVM.LoginVm
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in | Hospital HMS</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <main class="login">
+        <section class="login-art">
+            <div class="brand">Hos<span>Pital</span><small>HMS</small></div>
+            <div>
+                <svg viewBox="0 0 420 80" aria-hidden="true"><path class="ecg" pathLength="1" d="M0 40H110L125 8L145 72L165 40H280L295 16L312 64L330 40H420" /></svg>
+                <h2>Better care. A healthier tomorrow.</h2>
+            </div>
+            <p class="muted">Patients, appointments, records and pharmacy in one place.</p>
+        </section>
+
+        <section class="login-form">
+            <form asp-action="Login" asp-controller="Account" method="post" class="auth-form">
+                <div>
+                    <h1>Welcome</h1>
+                    <p class="muted">Sign in</p>
+                </div>
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <label>
+                    Email
+                    <input asp-for="Email" type="email" autocomplete="username" required>
+                </label>
+
+                <label>
+                    Password
+                    <input asp-for="Password" type="password" autocomplete="current-password" required>
+                </label>
+
+                <div class="row">
+                    <label><input type="checkbox" name="remember"> Remember me</label>
+                    <a href="#" aria-label="Forgot password">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Sign in</button>
+
+                <p class="muted">
+                    New to MedCore? <a asp-action="Register" asp-controller="Account">Create an account</a>
+                </p>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

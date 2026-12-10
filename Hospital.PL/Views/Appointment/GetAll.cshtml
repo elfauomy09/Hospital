@@ -1,0 +1,87 @@
+﻿
+@using Hospital.BLL.ModelVM.Appointments
+@model List<GetAllAppointmentVM>
+
+@{
+    ViewData["Title"] = "Appointments";
+    ViewData["Page"] = "appointments";
+}
+
+<div class="page-head">
+    <div>
+        <h1>Appointments</h1>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">+ Add Appointment</a>
+</div>
+
+<section class="card">
+    <div class="toolbar">
+        <input type="search" placeholder="Search By" aria-label="Search appointments" data-table="appointmentsTable" />
+
+        <select aria-label="Status" data-table="appointmentsTable" data-col="5">
+            <option value="">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+    </div>
+
+    <div class="table-wrap">
+        <table id="appointmentsTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Appointment Date</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Patient Name</th>
+                    <th>Status</th>
+                    <th>Doctor Name</th>
+                    <th>Created On</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    var index = 1;
+
+                    foreach (var a in Model)
+                    {
+                        <tr>
+                            <td>@index</td>
+                            <td>@a.AppointmentDate.ToString("yyyy-MM-dd")</td>
+                            <td>@a.StartTime.ToString("HH:mm")</td>
+                            <td>@a.EndTime.ToString("HH:mm")</td>
+                            <td>@a.PatientName</td>
+                            <td>@a.Status</td>
+                            <td>@a.DoctorName</td>
+                            <td>@a.CreatedOn.ToString("yyyy-MM-dd")</td>
+                            <td class="row-actions">
+                                <a asp-action="Edit" asp-route-id="@a.AppointmentId">Edit</a>
+
+                                <form asp-action="Delete"
+                                      asp-route-appointmentID="@a.AppointmentId"
+                                      method="post" style="display:inline;">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="danger"
+                                            onclick="return confirm('Delete this appointment?');">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        index++;
+                    }
+                }
+            </tbody>
+        </table>
+
+        <p class="empty" @(Model != null && Model.Any() ? "hidden" : "")>
+            No appointments found.
+        </p>
+    </div>
+</section>

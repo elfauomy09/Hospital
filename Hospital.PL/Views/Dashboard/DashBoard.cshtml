@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["Page"] = "dashboard";
+    var adminName = ViewData["FullName"]?.ToString() ?? User.Identity?.Name ?? "Admin";
+}
+
+<div class="page-head">
+    <div>
+        <h1>Welcome , <span data-bind="fullName">@adminName</span></h1>
+    </div>
+</div>
+
+<div class="stats" data-detail="/dashboard/stats">
+    <div class="stat s-blue"><strong data-bind="totalPatients" data-type="number">-</strong><span>Total patients</span></div>
+    <div class="stat s-green"><strong data-bind="todaysAppointments" data-type="number">-</strong><span>Today's appointments</span></div>
+    <div class="stat s-purple"><strong data-bind="activeDoctors" data-type="number">-</strong><span>Active doctors</span></div>
+    <div class="stat s-red"><strong data-bind="revenueThisMonth" data-type="money">-</strong><span>Revenue this month</span></div>
+</div>
+
+<div class="grid-2">
+    <section class="card">
+        <h2>Patients this week</h2>
+        <div id="chart" data-endpoint="/dashboard/patients-by-day" data-title="Patients this week"></div>
+    </section>
+    <section class="card">
+        <h2>Recent activity</h2>
+        <ul class="list" data-endpoint="/dashboard/activity" data-item='{message} <span class="muted">{time|datetime}</span>' data-empty="No activity yet."></ul>
+    </section>
+</div>

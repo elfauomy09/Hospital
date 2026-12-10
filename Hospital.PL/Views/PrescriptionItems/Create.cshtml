@@ -1,0 +1,55 @@
+@using Hospital.BLL.ModelVM.PrescriptionItem
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model CreatePrescriptionItemVM
+
+@{
+    ViewData["Title"] = "Add Prescription Item";
+    var medications = ViewBag.Medications as List<SelectListItem> ?? new List<SelectListItem>();
+}
+
+<h2>Add Item to Prescription #@Model.PrescriptionId</h2>
+
+@if (ViewBag.MessageError != null)
+{
+    <div class="alert alert-danger">@ViewBag.MessageError</div>
+}
+
+<form asp-action="SaveCreate" asp-controller="PrescriptionItems" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <input asp-for="PrescriptionId" type="hidden" />
+
+    <div class="form-group mb-3">
+        <label asp-for="MedicationId" class="form-label"></label>
+        <select asp-for="MedicationId" asp-items="medications" class="form-select">
+            <option value="0">-- Select Medication --</option>
+        </select>
+        <span asp-validation-for="MedicationId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Frequency" class="form-label"></label>
+        <input asp-for="Frequency" class="form-control" placeholder="e.g. 3 times daily" />
+        <span asp-validation-for="Frequency" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Quantity" class="form-label"></label>
+        <input asp-for="Quantity" class="form-control" placeholder="Enter Quantity" />
+        <span asp-validation-for="Quantity" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Duration" class="form-label"></label>
+        <input asp-for="Duration" class="form-control" placeholder="e.g. 7 days" />
+        <span asp-validation-for="Duration" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" asp-route-prescriptionId="@Model.PrescriptionId" class="btn btn-secondary">Back to Items</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

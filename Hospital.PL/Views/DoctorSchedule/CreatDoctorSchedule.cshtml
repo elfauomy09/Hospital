@@ -1,0 +1,20 @@
+﻿@using Hospital.BLL.ModelVM.Doctorschedule
+@model DoctorScheduleVM
+
+<form asp-action="SaveCreate" asp-controller="DoctorScheduleController ">
+    <div class="form-group">
+        <label for="exampleInputDayOfWeek1">DayOfWeek:</label>
+        <input asp-for="DayOfWeek" type="text" class="form-control" id="exampleInputDayOfWeek1" placeholder="Enter DayOfWeek">
+        <span> class="text-danger" asp-validation-for="DoctorId" </span>
+    </div>
+    <div class="form-group">
+        <label for="exampleInputStartTime1">StartTime:</label>
+        <input asp-for="StartTime" type="number" class="form-control" id="exampleInputStartTime1" placeholder="StartTime">
+        <span> class="text-danger" asp-validation-for="Specialization" </span>
+    </div>
+    <div class="form-group">
+        <label for="exampleInputEndTime1">EndTime:</label>
+        <input asp-for="EndTime" type="number" class="form-control" id="exampleInputLicenseEndTime1" placeholder="EndTime">
+        <span> class="text-danger" asp-validation-for="EndTime" </span>
+    
+</form>
