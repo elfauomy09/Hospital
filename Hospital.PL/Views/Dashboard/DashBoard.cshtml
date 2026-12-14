@@ -16,6 +16,18 @@
     <div class="stat s-purple"><strong data-bind="activeDoctors" data-type="number">-</strong><span>Active doctors</span></div>
     <div class="stat s-red"><strong data-bind="revenueThisMonth" data-type="money">-</strong><span>Revenue this month</span></div>
 </div>
+    <a class="stat s-blue" href="/Medication/GetAll" style="display:block;text-decoration:none;color:inherit;">
+         <strong data-bind="totalMedications" data-type="number">-</strong><span>Medications</span>
+      </a>
+      <a class="stat s-amber" href="/Medication/GetAll" style="display:block;text-decoration:none;color:inherit;">
+          <strong data-bind="lowStockMedications" data-type="number">-</strong><span>Low stock medications</span>
+      </a>
+      <a class="stat s-red" href="/Medication/GetAll" style="display:block;text-decoration:none;color:inherit;">
+          <strong data-bind="expiredMedications" data-type="number">-</strong><span>Expired medications</span>
+     </a>
+      <a class="stat s-purple" href="/Prescription/GetAll" style="display:block;text-decoration:none;color:inherit;">
+            <strong data-bind="totalPrescriptionItems" data-type="number">-</strong><span>Prescription items</span>
+         </a>
 
 <div class="grid-2">
     <section class="card">

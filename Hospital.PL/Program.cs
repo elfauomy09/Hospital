@@ -51,6 +51,10 @@ builder.Services.AddScoped<IAppointmentRepo, AppointmentRepo>();
 builder.Services.AddScoped<IAppointmentService, AppointmentService>();
 builder.Services.AddScoped<IMedicalRecordRepo, MedicalRecordRepo>();
 builder.Services.AddScoped<IMedicalRecordService, MedicalRecordService>();
+builder.Services.AddScoped<IMedicationRepo, MedicationRepo>();
+builder.Services.AddScoped<IMedicationService, MedicationService>();
+builder.Services.AddScoped<IPrescriptionItemRepo, PrescriptionItemRepo>();
+builder.Services.AddScoped<IPrescriptionItemService, PrescriptionItemService>();
 
 var app = builder.Build();
 

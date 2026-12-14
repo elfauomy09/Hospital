@@ -7,5 +7,6 @@
         public string? Status { get; set; }
         public string? Instructions { get; set; }
         public string? PatientId { get; set; }
+        public int? MedicalRecordId { get; set; }
     }
 }

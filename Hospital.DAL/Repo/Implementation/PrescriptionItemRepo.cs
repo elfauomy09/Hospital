@@ -1,7 +1,8 @@
 ﻿
 namespace Hospital.DAL.Repo.Implementation
 {
-    internal class PrescriptionItemRepo : IPrescriptionItemRepo
+
+    public class PrescriptionItemRepo : IPrescriptionItemRepo
     {
         private readonly HospitalDbContext Db;
         public PrescriptionItemRepo(HospitalDbContext Db)

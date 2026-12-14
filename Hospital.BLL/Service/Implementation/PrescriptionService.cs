@@ -1,4 +1,5 @@
 ﻿
+using Hospital.BLL.ModelVM.MedicalRecords;
 using Hospital.DAL.Repo.Abstraction;
 
 namespace Hospital.BLL.Service.Implementation
@@ -128,6 +129,7 @@ namespace Hospital.BLL.Service.Implementation
                         IssuedDate = p.IssuedDate,
                         Status = p.Status,
                         Instructions = p.Instructions,
+                        MedicalRecordId = p.MedicalRecordId,
                         MedicalRecordId = p.MedicalRecordId,
                         PatientId = p.PatientId
                     })

@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] | Hospital</title>
     <link rel="stylesheet" href="~/css/style.css" />
-    <script src="~/js/main.js" defer></script>
+	<script src="~/js/main.js" defer="defer"></script>
 </head>
-<body data-page="@ViewData["Page"]">
+	<body data-page='@ViewData["Page"]'>
     @{
         var userName = ViewData["UserName"]?.ToString() ?? User.Identity?.Name ?? "Admin";
         var userRole = ViewData["UserRole"]?.ToString() ?? "Admin";
@@ -33,6 +33,7 @@
                 <a href="/MedicalRecord/GetAll">Medical Records</a>
                 <a href="/Prescription/GetAll">Prescriptions</a>
             </nav>
+			<a href="/Medication/GetAll">Medications</a>
             <a href="/Account/Logout" class="logout">Logout</a>
         </aside>
 

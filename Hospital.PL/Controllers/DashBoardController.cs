@@ -9,11 +9,16 @@ namespace Hospital.PL.Controllers
     [Authorize(Roles = "Admin")]
     public class DashBoardController : Controller
     {
+        private const int LowStockThreshold = 50;
+        private readonly IMedicationService _medicationService;
+        private readonly IPrescriptionItemService _prescriptionItemService;
         private readonly IPatientService _patientService;
         private readonly UserManager<User> _userManager;
 
-        public DashBoardController(IPatientService patientService, UserManager<User> userManager)
+        public DashBoardController(IPatientService patientService, IPrescriptionItemService prescriptionItemService, IMedicationService medicationService, UserManager<User> userManager)
         {
+            _prescriptionItemService = prescriptionItemService;
+            _medicationService = medicationService;
             _patientService = patientService;
             _userManager = userManager;
         }
@@ -53,13 +58,20 @@ namespace Hospital.PL.Controllers
         {
             var patientsResult = _patientService.GetAll();
             var totalPatients = patientsResult.Item3?.Count ?? 0;
+            var medications = _medicationService.GetAll().Item3 ?? new();
+            var prescriptionItems = _prescriptionItemService.GetAll().Item3 ?? new();
+            var today = DateTime.Today;
 
             return Json(new
             {
                 totalPatients = totalPatients,
                 todaysAppointments = 0,
                 activeDoctors = 0,
-                revenueThisMonth = 0
+                revenueThisMonth = 0,
+                totalMedications = medications.Count,
+                lowStockMedications = medications.Count(m => m.StockQuantity <= LowStockThreshold),
+                expiredMedications = medications.Count(m => m.ExpiryDate.HasValue && m.ExpiryDate.Value.Date <= today),
+                totalPrescriptionItems = prescriptionItems.Count
             });
         }
 
